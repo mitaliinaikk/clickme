@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Quizz</title>
+
+<style>
+body {
+  font-family: "Poppins", Georgia, serif;
+  background-color: #89CFF1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  margin: 0;
+}
+
+h2 {
+  background: #003A6B;
+  color: white;
+  padding: 14px 30px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 20px rgba(0, 58, 107, 0.3);
+}
+
+.quiz-container {
+  background: #ffffff;
+  width: 420px;
+  padding: 30px;
+  border-radius: 22px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+  animation: fadeIn 0.8s ease;
+}
+
+.question {
+  font-size: 19px;
+  color: #003A6B;
+  margin-bottom: 18px;
+  font-weight: 600;
+}
+
+.options label {
+  display: flex;
+  align-items: center;
+  background: #f4faff;
+  padding: 12px 14px;
+  margin: 10px 0;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.options label:hover {
+  background: #89CFF1;
+  transform: scale(1.02);
+}
+
+.options input[type="radio"] {
+  margin-right: 12px;
+  accent-color: #003A6B;
+}
+
+.options input[type="radio"]:checked + span {
+  font-weight: bold;
+  color: #003A6B;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  background: #003A6B;
+  border: none;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 14px;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: all 0.3s ease;
+}
+
+#continueBtn {
+  margin-top: 20px;
+  background: linear-gradient(135deg, #003A6B, #015091);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(106, 171, 255, 0.4);
+}
+
+#continueBtn:hover {
+  background: linear-gradient(135deg, #001f38, #003056);
+}
+
+button:hover {
+  background: #001f38;
+  transform: translateY(-2px);
+}
+
+.result {
+  text-align: center;
+  font-size: 22px;
+  color: #003A6B;
+  margin-top: 25px;
+  font-weight: 600;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>
+
+</head>
+
+<body>
+    <h2>Our Quizz Babe</h2>
+<div class="quiz-container">
+    <div id="quiz">
+        <p class="question" id="question"></p>
+
+        <div class="options">
+            <label><input type="radio" name="option" value="0"> <span id="opt0"></span></label>
+            <label><input type="radio" name="option" value="1"> <span id="opt1"></span></label>
+            <label><input type="radio" name="option" value="2"> <span id="opt2"></span></label>
+            <label><input type="radio" name="option" value="3"> <span id="opt3"></span></label>
+        </div>
+
+        <button onclick="nextQuestion()">Nexttt</button>
+    </div>
+
+    <div class="result" id="result"></div>
+<button id="continueBtn" onclick="goNext()" style="display:none;">
+    Continueee Mauu
+</button>
+
+</div>
+
+<script>
+  function goNext() {
+    window.location.href = "gallery.html";
+}
+    const quizData = [
+        {
+            question: "When did you ask me out?",
+            options: ["12 March 2025", "19 April 2026", "4 May 2025", "19 April 2025"],
+            answer: 3
+        },
+        {
+            question: "When did we first kiss? (kiss wala kiss)",
+            options: ["12 April 2025", "29 March 2025", "8 April 2025", "17 April 2026"],
+            answer: 2
+        },
+        {
+            question: "Which flowers do i dislike?",
+            options: ["Lilies", "Roses", "Sunflowers", "Tulips"],
+            answer: 2
+        },
+        {
+            question: "What was the first movie we watched together?",
+            options: ["Final Destination: Bloodlines", "Avatar: Fire and Ash", "Conjuring 5", "None of the above"],
+            answer: 0
+        },
+        {
+            question: "Which shawarma did i say was better than the one i ordered?",
+            options: ["Butter Chicken", "Barbeque Chicken", "Chicken Tikka", "Firangi Chicken"],
+            answer: 1
+        }
+    ];
+
+    let current = 0;
+    let score = 0;
+
+    function loadQuestion() {
+        document.getElementById("question").innerText = quizData[current].question;
+        for (let i = 0; i < 4; i++) {
+            document.getElementById("opt" + i).innerText = quizData[current].options[i];
+        }
+    }
+
+    function nextQuestion() {
+        const selected = document.querySelector('input[name="option"]:checked');
+
+        if (!selected) {
+            alert("Abe select toh kar");
+            return;
+        }
+
+        if (parseInt(selected.value) === quizData[current].answer) {
+            score++;
+        }
+
+        selected.checked = false;
+        current++;
+
+        if (current < quizData.length) {
+            loadQuestion();
+        } else {
+            document.getElementById("quiz").style.display = "none";
+            document.getElementById("result").innerHTML =
+    `You have <b>${score}</b> out of ${quizData.length}!<br>
+     ${score >= 4 ? "You better have gotten all right" : "(I hope you got them all right)<br>I love you so muchhhhh babyy"}`;
+
+document.getElementById("continueBtn").style.display = "block";
+        }
+    }
+
+    loadQuestion();
+</script>
+
+</body>
+</html>

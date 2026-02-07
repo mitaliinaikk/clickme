@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery</title>
+<style>
+body {
+    font-family: "Playfair Display", "Georgia", serif;
+    background: radial-gradient(circle at top, #cbb6a3, #8f6f5f);
+    margin: 0;
+    padding: 30px;
+    text-align: center;
+}
+
+/* Title */
+h1 {
+    background: linear-gradient(180deg, #4b1f24, #2b0f12);
+    color: #f5e6d3;
+    padding: 15px 0;
+    letter-spacing: 2px;
+    font-size: 42px;
+    border: 4px double #d1bfa7;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.4);
+}
+
+/* Subtitle */
+p {
+    color: #3d1b1f;
+    font-style: italic;
+    font-size: 26px;
+    margin: 25px 0 40px;
+    text-shadow: 1px 1px 0 #e6d5c3;
+}
+
+/* Gallery layout */
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+}
+
+/* Antique frame */
+.frame {
+    background: #f7efe5;
+    border: 6px solid #5a3e36;
+    border-image: linear-gradient(
+        45deg,
+        #7a5a48,
+        #d6bfa6,
+        #7a5a48
+    ) 1;
+    width: 240px;
+    padding: 12px;
+    box-shadow:
+        0 8px 18px rgba(0,0,0,0.35),
+        inset 0 0 12px rgba(0,0,0,0.15);
+    transition: transform 0.3s ease;
+}
+
+.frame:hover {
+    transform: scale(1.05) rotate(-0.5deg);
+}
+
+/* Image look */
+.frame img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border: 3px solid #b49a7d;
+    filter: sepia(20%) contrast(105%);
+}
+
+/* Caption */
+.caption {
+    margin-top: 12px;
+    font-size: 15px;
+    color: #4b2e2a;
+    font-style: italic;
+    letter-spacing: 0.5px;
+}
+</style>
+</head>
+
+<body>
+
+    <h1>Our Gallery</h1>
+    <p>Memories & Moments</p>
+
+    <div class="gallery">
+
+        <div class="frame">
+            <img src="IMG_3458.jpg">
+            <div class="caption">The awaited date</div>
+        </div>
+
+        <div class="frame">
+            <img src="IMG_2299.jpg">
+            <div class="caption">Cutuus</div>
+        </div>
+
+        <div class="frame">
+            <img src="IMG_5417.jpg">
+            <div class="caption">One of my favs</div>
+        </div>
+
+        <div class="frame">
+            <img src="IMG_7242.jpg">
+            <div class="caption">Goalss</div>
+        </div>
+
+    </div>
+
+</body>
+</html>
